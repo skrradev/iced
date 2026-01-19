@@ -21,6 +21,7 @@ pub mod layout;
 pub mod mouse;
 pub mod overlay;
 pub mod padding;
+pub mod pinch;
 pub mod renderer;
 pub mod svg;
 pub mod text;

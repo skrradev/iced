@@ -4,6 +4,7 @@
 //! [`iced_runtime`]: https://github.com/iced-rs/iced/tree/0.13/runtime
 use crate::core::keyboard;
 use crate::core::mouse;
+use crate::core::pinch;
 use crate::core::touch;
 use crate::core::window;
 use crate::core::{Event, Point, Size};
@@ -295,6 +296,19 @@ pub fn window_event(
                 position.to_logical(scale_factor);
 
             Some(Event::Window(window::Event::Moved(Point::new(x, y))))
+        }
+        WindowEvent::PinchGesture { delta, phase, .. } => {
+            Some(Event::Pinch(pinch::Event {
+                delta,
+                phase: match phase {
+                    winit::event::TouchPhase::Started => pinch::Phase::Started,
+                    winit::event::TouchPhase::Moved => pinch::Phase::Changed,
+                    winit::event::TouchPhase::Ended => pinch::Phase::Ended,
+                    winit::event::TouchPhase::Cancelled => {
+                        pinch::Phase::Cancelled
+                    }
+                },
+            }))
         }
         _ => None,
     }
