@@ -2,6 +2,7 @@
 use crate::input_method;
 use crate::keyboard;
 use crate::mouse;
+use crate::pinch;
 use crate::touch;
 use crate::window;
 
@@ -24,6 +25,9 @@ pub enum Event {
 
     /// A touch event
     Touch(touch::Event),
+
+    /// A pinch gesture event
+    Pinch(pinch::Event),
 
     /// An input method event
     InputMethod(input_method::Event),

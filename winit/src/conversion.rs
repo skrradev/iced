@@ -5,6 +5,7 @@
 use crate::core::input_method;
 use crate::core::keyboard;
 use crate::core::mouse;
+use crate::core::pinch;
 use crate::core::theme;
 use crate::core::touch;
 use crate::core::window;
@@ -304,6 +305,17 @@ pub fn window_event(
         }
         WindowEvent::ScaleFactorChanged { scale_factor, .. } => {
             Some(Event::Window(window::Event::Rescaled(scale_factor as f32)))
+        }
+        WindowEvent::PinchGesture { delta, phase, .. } => {
+            Some(Event::Pinch(pinch::Event {
+                delta,
+                phase: match phase {
+                    winit::event::TouchPhase::Started => pinch::Phase::Started,
+                    winit::event::TouchPhase::Moved => pinch::Phase::Changed,
+                    winit::event::TouchPhase::Ended => pinch::Phase::Ended,
+                    winit::event::TouchPhase::Cancelled => pinch::Phase::Cancelled,
+                },
+            }))
         }
         _ => None,
     }

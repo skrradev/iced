@@ -616,6 +616,11 @@ pub mod overlay {
     pub use iced_widget::overlay::*;
 }
 
+pub mod pinch {
+    //! Listen and react to pinch gesture events.
+    pub use crate::core::pinch::{Event, Phase};
+}
+
 pub mod touch {
     //! Listen and react to touch events.
     pub use crate::core::touch::{Event, Finger};
